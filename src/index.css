@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-butter: #F5E58B;
+  --color-butter-soft: #FBF4CA;
+  --color-charcoal: #242424;
+  --color-cream: #FAF9F5;
+  --color-card: #FFFFFF;
+  --color-border: #E4E1D8;
+  --color-muted: #77756E;
+  --color-success: #16794C;
+  --color-success-bg: #E8F5EE;
+  --color-danger: #C93B3B;
+  --color-danger-bg: #FDECEC;
+  --color-warning: #B87514;
+  --color-warning-bg: #FEF5E4;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native <dialog> scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 100vw;
+  max-height: 100dvh;
+}
+
+dialog::backdrop {
+  background-color: rgba(36, 36, 36, 0.42);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.sheet-dialog {
+  margin: auto auto 0 auto;
+  width: 100%;
+  max-width: 430px;
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(-8px) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(72px) rotate(260deg) scale(0.7);
+  }
+}
+
+dialog.sheet-dialog[open] > div {
+  animation: sheetSlideUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+dialog.modal-dialog[open] > div {
+  animation: modalPopIn 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.toast-enter {
+  animation: toastSlideIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.confetti-piece {
+  animation: confettiFall 1.1s cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+}
+
+/* Validation after interaction */
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--color-danger);
+  background-color: #FEF7F7;
+}
+
+/* Hide scrollbar for horizontal chip strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
