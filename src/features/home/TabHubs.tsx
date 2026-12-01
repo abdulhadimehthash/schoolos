@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronRight, RotateCcw, ShieldCheck, Sparkles, BedDouble, GraduationCap } from 'lucide-react';
+import { ChevronRight, RotateCcw, Sparkles, BedDouble, GraduationCap } from 'lucide-react';
 import { APP_TILES } from './HomeScreen';
 import type { FeatureRoute } from '../../types';
 import { useSchoolOS } from '../../store/SchoolOSContext';
@@ -148,16 +148,6 @@ export const ProfileTabScreen: React.FC = () => {
           </div>
         </div>
       </div>
-
-      <Card className="space-y-3">
-        <div className="flex items-center gap-2.5">
-          <ShieldCheck className="h-4 w-4 text-success" />
-          <p className="text-sm font-semibold text-charcoal">Local-only demo mode</p>
-        </div>
-        <p className="text-xs leading-relaxed text-muted">
-          All data is stored locally in your browser via <code className="rounded bg-cream px-1 py-0.5">localStorage</code> (<code className="rounded bg-cream px-1 py-0.5">schoolos_v1</code>). No real payments, bank links, or external syncing are active.
-        </p>
-      </Card>
 
       <Card className="space-y-3">
         <div className="flex items-center gap-2.5">

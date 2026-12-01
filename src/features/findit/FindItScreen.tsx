@@ -11,7 +11,6 @@ import {
   PenTool,
   Umbrella,
   ShieldAlert,
-  Trash2,
   ImagePlus,
 } from 'lucide-react';
 import { useSchoolOS } from '../../store/SchoolOSContext';
@@ -22,7 +21,6 @@ import {
   Button,
   Card,
   Chip,
-  ConfirmDialog,
   EmptyState,
   Field,
   inputClass,
@@ -66,13 +64,12 @@ function CategoryIcon({ category }: { category: FindItCategory }) {
 }
 
 export const FindItScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
-  const { store, addFindItItem, updateFindItStage, deleteFindItItem } = useSchoolOS();
+  const { store, addFindItItem, updateFindItStage } = useSchoolOS();
   const { showToast } = useToast();
 
   const [filter, setFilter] = useState<'all' | 'lost' | 'found' | 'reward' | 'resolved'>('all');
   const [reportOpen, setReportOpen] = useState(false);
   const [detailItem, setDetailItem] = useState<FindItItem | null>(null);
-  const [deleteId, setDeleteId] = useState<string | null>(null);
 
   // Report form
   const [reportType, setReportType] = useState<'lost' | 'found'>('lost');
@@ -263,7 +260,7 @@ export const FindItScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                     <p className="text-xs leading-relaxed text-muted">{item.description}</p>
                   )}
 
-                  <div className="flex items-center justify-between gap-2 pt-1">
+                  <div className="pt-1">
                     {item.type === 'lost' && item.stage === 'reported' ? (
                       <Button
                         size="sm"
@@ -285,15 +282,6 @@ export const FindItScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                         View recovery steps
                       </Button>
                     )}
-
-                    <button
-                      type="button"
-                      onClick={() => setDeleteId(item.id)}
-                      aria-label={`Delete ${item.name}`}
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border text-muted hover:bg-danger-bg hover:text-danger cursor-pointer"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
                   </div>
                 </Card>
               );
@@ -485,20 +473,6 @@ export const FindItScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
           </div>
         )}
       </Sheet>
-
-      <ConfirmDialog
-        open={Boolean(deleteId)}
-        onClose={() => setDeleteId(null)}
-        onConfirm={() => {
-          if (deleteId) {
-            deleteFindItItem(deleteId);
-            showToast('Item removed');
-          }
-        }}
-        title="Remove FindIt post?"
-        description="This item listing will be deleted."
-        confirmLabel="Remove"
-      />
     </div>
   );
 };
